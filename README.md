@@ -36,7 +36,7 @@ python3 -m http.server 8000
 
 - Čistý HTML/CSS/JS, bez build kroku.
 - OCR: [Tesseract.js](https://tesseract.projectnaptha.com/) (načíta sa z CDN a uloží do cache).
-- Kurz EUR/HUF: [open.er-api.com](https://www.exchangerate-api.com/) so záložným kurzom 1 € = 400 Ft.
+- Kurz EUR/HUF: [open.er-api.com](https://www.exchangerate-api.com/) so záložným kurzom 1 € = 363 Ft.
 - Service worker – appka po prvom otvorení funguje aj offline.
 
 ## Tipy na presnosť

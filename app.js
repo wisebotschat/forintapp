@@ -3,7 +3,7 @@
  * rozpoznané forintové ceny sa prelepia eurovou cenou priamo v obraze.
  */
 
-const FALLBACK_RATE = 400;        // 1 EUR = 400 HUF (záloha, keď nie je internet)
+const FALLBACK_RATE = 363;        // 1 EUR = 363 HUF (záloha, keď nie je internet)
 const RATE_MAX_AGE = 12 * 3600e3; // kurz obnovujeme max. každých 12 hodín
 const OCR_INTERVAL = 900;         // ms medzi OCR cyklami
 const OCR_WIDTH = 1000;           // šírka snímky posielanej do OCR
