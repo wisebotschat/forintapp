@@ -1,0 +1,153 @@
+* { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+html, body {
+  height: 100%;
+  background: #0b0f14;
+  color: #fff;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+
+#app { position: fixed; inset: 0; }
+
+#video {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%;
+  object-fit: cover;
+}
+
+#overlay {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%;
+  pointer-events: none;
+}
+
+#topbar {
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  padding: calc(env(safe-area-inset-top, 0px) + 10px) 14px 10px;
+  display: flex; align-items: center; justify-content: space-between;
+  background: linear-gradient(rgba(0,0,0,.65), rgba(0,0,0,0));
+  z-index: 5;
+}
+
+#rateInfo { display: flex; flex-direction: column; }
+#rateText { font-size: 16px; font-weight: 600; }
+#rateSource { font-size: 11px; opacity: .7; }
+
+#rateEditBtn {
+  background: rgba(255,255,255,.15);
+  border: none; color: #fff;
+  width: 38px; height: 38px; border-radius: 50%;
+  font-size: 16px;
+}
+
+#statusbar {
+  position: absolute;
+  left: 0; right: 0;
+  bottom: calc(env(safe-area-inset-bottom, 0px) + 110px);
+  text-align: center;
+  z-index: 5;
+  pointer-events: none;
+}
+
+#status {
+  display: inline-block;
+  background: rgba(0,0,0,.55);
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 13px;
+}
+
+#bottombar {
+  position: absolute;
+  left: 0; right: 0;
+  bottom: calc(env(safe-area-inset-bottom, 0px) + 18px);
+  display: flex; align-items: center; justify-content: center;
+  gap: 34px;
+  z-index: 5;
+}
+
+#bottombar button {
+  background: rgba(255,255,255,.15);
+  backdrop-filter: blur(6px);
+  border: none; color: #fff;
+  width: 52px; height: 52px; border-radius: 50%;
+  font-size: 22px;
+}
+
+#bottombar button.big {
+  width: 72px; height: 72px;
+  font-size: 28px;
+  background: #16a34a;
+  border: 4px solid rgba(255,255,255,.85);
+}
+
+#bottombar button.big.paused { background: #dc2626; }
+
+#startScreen {
+  position: absolute; inset: 0;
+  background: #0b0f14;
+  display: flex; align-items: center; justify-content: center;
+  padding: 24px;
+  z-index: 20;
+}
+
+.startCard { max-width: 340px; text-align: center; }
+.startCard .logo {
+  font-size: 44px; font-weight: 800;
+  background: #16a34a;
+  border-radius: 20px;
+  padding: 18px 10px;
+  margin-bottom: 22px;
+}
+.startCard h1 { font-size: 26px; margin-bottom: 12px; }
+.startCard p { font-size: 15px; line-height: 1.5; opacity: .85; margin-bottom: 22px; }
+.startCard .hint { font-size: 12px; opacity: .55; margin-top: 16px; margin-bottom: 0; }
+
+#startBtn {
+  background: #16a34a; color: #fff;
+  border: none; border-radius: 14px;
+  font-size: 18px; font-weight: 700;
+  padding: 15px 34px;
+  width: 100%;
+}
+
+.dialog {
+  position: absolute; inset: 0;
+  background: rgba(0,0,0,.6);
+  display: flex; align-items: center; justify-content: center;
+  z-index: 30;
+  padding: 24px;
+}
+.dialog.hidden { display: none; }
+
+.dialogCard {
+  background: #17202b;
+  border-radius: 18px;
+  padding: 22px;
+  width: 100%; max-width: 320px;
+}
+.dialogCard h2 { font-size: 18px; margin-bottom: 14px; }
+.dialogCard p { font-size: 16px; margin-bottom: 18px; }
+#rateInput {
+  width: 110px;
+  font-size: 16px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  border: 1px solid #334;
+  background: #0b0f14;
+  color: #fff;
+  text-align: center;
+}
+.dialogBtns { display: flex; gap: 10px; }
+.dialogBtns button {
+  flex: 1;
+  border: none; border-radius: 12px;
+  padding: 12px 8px;
+  font-size: 14px; font-weight: 600;
+  color: #fff;
+}
+#rateAutoBtn { background: rgba(255,255,255,.14); }
+#rateSaveBtn { background: #16a34a; }
