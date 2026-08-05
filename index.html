@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="sk" data-theme="dark" data-font="m">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>WallStreet — škola peňazí</title>
+  <meta name="description" content="Nauč sa rozumieť peniazom, ekonomike a investovaniu. Offline vzdelávacia appka.">
+
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#0b1220">
+  <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="WallStreet">
+
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div id="app">
+    <main id="view" class="view"></main>
+
+    <nav id="bottomnav" class="bottomnav">
+      <a href="#/home" data-nav="home"><span class="nico">🏠</span><span class="nlab">Domov</span></a>
+      <a href="#/course" data-nav="course"><span class="nico">📚</span><span class="nlab">Kurz</span></a>
+      <a href="#/tests" data-nav="tests"><span class="nico">✅</span><span class="nlab">Testy</span></a>
+      <a href="#/tools" data-nav="tools"><span class="nico">🧰</span><span class="nlab">Nástroje</span></a>
+    </nav>
+  </div>
+
+  <div id="modal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-backdrop"></div>
+    <div class="modal-card" id="modal-card"></div>
+  </div>
+  <div id="toast" class="toast hidden"></div>
+
+  <!-- Obsah -->
+  <script src="data/m01.js"></script>
+  <script src="data/m02.js"></script>
+  <script src="data/m03.js"></script>
+  <script src="data/m04.js"></script>
+  <script src="data/m05.js"></script>
+  <script src="data/m06.js"></script>
+  <script src="data/m07.js"></script>
+  <script src="data/m08.js"></script>
+  <script src="data/m09.js"></script>
+  <script src="data/m10.js"></script>
+  <script src="data/glossary.js"></script>
+  <script src="data/finaltest.js"></script>
+
+  <!-- Aplikácia -->
+  <script src="js/state.js"></script>
+  <script src="js/render.js"></script>
+  <script src="js/views.js"></script>
+  <script src="js/tests.js"></script>
+  <script src="js/tools.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
