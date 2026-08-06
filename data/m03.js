@@ -68,6 +68,60 @@ APP_DATA.modules.push({
       ]
     },
 
+    // ------------------------------------------------------------------
+    {
+      id: "m03-t02",
+      title: "Základná úroková sadzba: plyn a brzda",
+      minutes: 7,
+      sum: "Základná sadzba je cena, za ktorú si banky požičiavajú od centrálnej banky alebo si u nej ukladajú peniaze. Vysoká inflácia → sadzby hore (brzda), recesia → sadzby dole (plyn). V rokoch 2022 – 23 prebehlo najrýchlejšie zvyšovanie v histórii: Fed z nuly na 5,5 %, ECB z −0,5 % na 4 %.",
+      blocks: [
+        { t: "p", x: "Najmocnejší nástroj centrálnej banky nie je tlačiareň, ale jedno jediné číslo: [[základná úroková sadzba|Základná úroková sadzba]]. Je to **cena peňazí** — úrok, za ktorý si komerčné banky požičiavajú od centrálnej banky, respektíve úrok, ktorý dostanú, keď si u nej peniaze uložia. A od tejto ceny sa priamo či nepriamo odvíjajú všetky ostatné úroky v ekonomike: hypotéky, podnikateľské úvery aj tvoje sporenie." },
+        { t: "p", x: "Detail, ktorý ti pomôže čítať správy: **ECB má sadzby tri** (hlavná refinančná, jednodňová refinančná a depozitná). Prakticky najdôležitejšia je dnes [[depozitná sadzba|Depozitná sadzba]] — úrok, ktorý banky dostávajú za peniaze odložené v centrálnej banke cez noc. Keď sa píše „ECB znížila sadzby na 2 %“, myslí sa spravidla táto. **Fed** zase neurčuje jedno číslo, ale **cieľové pásmo** pre sadzbu fed funds, napríklad 5,25 – 5,50 %." },
+        { t: "h", x: "Plyn a brzda" },
+        { t: "p", x: "Ekonomika je ako auto a sadzba je pedál, na ktorý centrálna banka stláča:" },
+        { t: "list", items: [
+          "**[[Inflácia]] vysoko → sadzby HORE (brzda).** Drahšie úvery znamenajú menej požičiavania, menej míňania a investovania — dopyt ochladne a ceny prestanú utekať.",
+          "**[[Recesia]] → sadzby DOLE (plyn).** Lacné úvery rozhýbu hypotéky, investície firiem a spotrebu — ekonomika sa naštartuje.",
+          "**Vedľajší účinok brzdy:** rastie nezamestnanosť a firmám aj domácnostiam sa ťažšie dýcha. Centrálna banka vedome obetuje časť rastu, aby zrazila infláciu. Preto sa jej rozhodnutia tak vášnivo komentujú."
+        ]},
+        { t: "ex", title: "💡 Reálny príklad: 2022 – 23, najprudšie brzdenie modernej éry", x: "Keď inflácia v roku 2022 vystrelila k 10 %, centrálne banky dupli na brzdu silou, akú nikto mladší ako 40 rokov nezažil. **Fed** zdvihol sadzby z 0 – 0,25 % na **5,25 – 5,50 %** za približne 18 mesiacov (marec 2022 – júl 2023). **ECB** zvýšila depozitnú sadzbu z **−0,5 % na 4,0 %** medzi júlom 2022 a septembrom 2023 — najrýchlejšie zvyšovanie v jej histórii.\n\nVýsledok: inflácia v eurozóne klesla z vrcholu 10,6 % (október 2022) späť k 2 % v roku 2024 — a od júna 2024 začala ECB sadzby postupne znižovať, Fed nasledoval od septembra. Ekonomika pritom nespadla do hlbokej recesie, čomu sa hovorí [[mäkké pristátie|Mäkké pristátie]]. Brzda teda zabrala — ale zaplatili ju dlžníci: o tom, ako presne, je ďalšia téma." },
+        { t: "h", x: "Záporné sadzby: svet hore nohami" },
+        { t: "p", x: "Všimol si si to mínus? V rokoch **2014 – 2022** bola depozitná sadzba ECB **záporná** (až −0,5 %). Znamenalo to, že banky centrálnej banke **platili** za to, že u nej mali odložené peniaze — akoby ti banka strhávala poplatok za zostatok na účte. Cieľ bol prinútiť banky, aby peniaze radšej požičiavali do ekonomiky, a odlepiť infláciu, ktorá sa vtedy plazila pri nule. Bol to bezprecedentný experiment: nikdy predtým veľká centrálna banka takto dlho neúčtovala záporný úrok." },
+        { t: "ex", title: "💡 Reálny príklad: Volcker 1980 — sadzby takmer 20 %", x: "Legendárna kapitola menovej politiky: USA koncom 70. rokov trápila inflácia 13 – 14 % a nikto neveril, že ju štát zvládne. Šéf Fedu Paul Volcker vytiahol sadzby v roku 1980 – 81 až k **20 %** — hypotéky stáli vyše 18 %, ekonomika prešla dvojitou recesiou, nezamestnanosť presiahla 10 % a farmári na protest blokovali traktormi budovu Fedu.\n\nAle zabralo to: inflácia spadla do roku 1983 pod 3 % a nasledovali dve dekády stability. Volcker je dodnes symbol lekcie, že proti zakorenenej inflácii treba brutálnu brzdu — a centrálnu banku, ktorá ustojí hnev verejnosti." },
+        { t: "warn", x: "Častý omyl: „centrálna banka zdvihla sadzby, takže inflácia klesne budúci mesiac“. Nie — [[menová politika|Menová politika]] pôsobí s oneskorením **12 – 24 mesiacov**. Sadzby dvíhané v roku 2022 naplno brzdili ekonomiku až v roku 2023 – 24. Centrálna banka preto musí konať podľa toho, kde bude inflácia o rok, nie kde je dnes — akoby šoférovala s pohľadom uprene do spätného zrkadla." },
+        { t: "deep", title: "Neutrálna sadzba r*", x: "Ako centrálna banka vie, či práve brzdí, alebo pridáva plyn? Porovnáva sadzbu s takzvanou **neutrálnou sadzbou** (r-star, r*) — teoretickou úrovňou, pri ktorej politika ekonomiku ani nebrzdí, ani nestimuluje. Sadzba nad r* = brzda, pod r* = plyn.\n\nHáčik: r* nie je nikde napísané, dá sa len odhadovať — závisí od demografie, produktivity či globálneho dopytu po úsporách. Odhady pre USA sa pohybujú zhruba medzi 2,5 – 3,5 %, pre eurozónu nižšie, okolo 2 %. Preto sa ekonómovia dokážu vášnivo hádať, či je politika „reštriktívna“, aj keď sa zhodnú na všetkých číslach. Keď počuješ, že ECB „znížila sadzby na neutrálnu úroveň“, znamená to: prestala brzdiť, ale ešte nepridáva plyn." }
+      ],
+      quiz: [
+        { q: "Inflácia beží na 8 % a ekonomika sa prehrieva. Čo urobí centrálna banka so sadzbami a prečo?",
+          a: ["Zníži ich, aby ľuďom uľahčila splácanie drahších nákupov", "Zvýši ich — drahšie úvery ochladia dopyt a stlmia rast cien", "Nechá ich, sadzby s infláciou nesúvisia"],
+          c: 1,
+          why: "Vyššie sadzby zdražia požičiavanie, ľudia a firmy menej míňajú a investujú — dopyt ochladne a inflácia postupne klesá. To je brzda menovej politiky." },
+        { q: "Čo znamenala záporná depozitná sadzba ECB (−0,5 %)?",
+          a: ["Banky platili centrálnej banke za uložené peniaze — mali motiváciu radšej požičiavať do ekonomiky", "Klienti dostávali záporný úrok na hypotékach, banky im doplácali", "ECB vyplácala bankám bonus za držanie hotovosti"],
+          c: 0,
+          why: "Mínus znamenal poplatok za parkovanie peňazí v ECB. Cieľom bolo vytlačiť peniaze do úverov a ekonomiky v čase, keď sa inflácia plazila pri nule." },
+        { q: "Prečo Volcker začiatkom 80. rokov vytiahol sadzby k 20 %, hoci tým vyvolal recesiu?",
+          a: ["Chcel posilniť dolár pred voľbami", "Omylom — Fed vtedy nemal presné dáta o ekonomike", "Zakorenenú infláciu 13 – 14 % už miernejšie kroky nezrážali; tvrdá brzda bola cena za návrat stability"],
+          c: 2,
+          why: "Inflácia bola zažratá v očakávaniach ľudí aj firiem. Volcker ju zlomil len tým, že ukázal ochotu zniesť aj bolestivú recesiu — nasledovali dve dekády nízkej inflácie." }
+      ],
+      faq: [
+        { q: "Prečo je z troch sadzieb ECB najdôležitejšia práve depozitná?",
+          a: "Od čias QE majú banky v systéme obrovský prebytok peňazí, takže od ECB si takmer nepotrebujú požičiavať — skôr riešia, kam prebytok uložiť. Cenu peňazí na trhu preto v praxi kotví úrok, ktorý dostanú za uloženie v ECB, teda depozitná sadzba. Hlavná refinančná sadzba bývala kľúčová pred rokom 2008." },
+        { q: "Ako presne zvýšenie sadzby „ochladí dopyt“? Veď väčšina ľudí úver nemá.",
+          a: "Kanálov je viac naraz: noví dlžníci si požičajú menej alebo vôbec, firmy odložia investície, existujúcim dlžníkom s pohyblivými sadzbami stúpnu splátky, sporenie začne konkurovať míňaniu a klesajú aj ceny aktív, takže ľudia sa cítia chudobnejší. Stačí, aby pribrzdila časť ekonomiky — spomalenie sa reťazovo prenesie na všetkých." },
+        { q: "Môžu byť sadzby záporné aj pre bežných ľudí?",
+          a: "Výnimočne áno. V ére záporných sadzieb účtovali niektoré banky v Nemecku či Švajčiarsku firmám a bohatým klientom „poplatok za vklad“, a v Dánsku sa krátko objavili dokonca hypotéky so záporným úrokom. Na Slovensku sa to bežných klientov nedotklo — banky si záporný úrok netrúfli preniesť na drobných sporiteľov." },
+        { q: "Kto konkrétne rozhodne, že sa sadzba zmení?",
+          a: "V eurozóne Rada guvernérov ECB (šéfovia národných centrálnych bánk vrátane guvernéra NBS plus Výkonná rada), v USA výbor FOMC. Hlasuje sa na plánovaných zasadnutiach; v kríze vedia rozhodnúť aj mimoriadne cez telefón — ako v marci 2020, keď Fed zrazil sadzby k nule v nedeľu večer." }
+      ],
+      cards: [
+        { f: "Základná úroková sadzba", b: "Cena peňazí: úrok, za ktorý si banky požičiavajú od centrálnej banky / ukladajú u nej. Od nej sa odvíjajú všetky úroky v ekonomike." },
+        { f: "Inflácia vysoko vs. recesia — čo robí CB?", b: "Inflácia → sadzby hore (brzda dopytu). Recesia → sadzby dole (plyn: lacnejšie úvery rozhýbu ekonomiku)." },
+        { f: "Cyklus 2022 – 23 v číslach", b: "Fed: z 0 – 0,25 % na 5,25 – 5,5 % za ~18 mesiacov. ECB: depozitná z −0,5 % na 4,0 % — najrýchlejšie zvyšovanie v jej histórii." }
+      ]
+    },
+
     // __NEXT__
   ]
 });
