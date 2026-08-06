@@ -8,8 +8,8 @@
   --ink: #131b2b;
   --mut: #647083;
   --line: #e3e7ee;
-  --gold: #9a7708;
-  --gold-strong: #7a5e05;
+  --gold: #8b6a04;
+  --gold-strong: #6f5504;
   --gold-bg: rgba(197, 158, 42, 0.10);
   --navy: #12233f;
   --good: #0f7a55;
@@ -122,7 +122,8 @@ a { color: var(--gold); text-decoration: none; }
   padding: 12px 18px; font-size: 1rem; font-weight: 700; cursor: pointer;
   font-family: inherit; transition: filter 0.15s ease, transform 0.08s ease;
 }
-html[data-theme="light"] .btn { color: #fff; }
+/* biely text len na plných (zlatých) tlačidlách — nie na svetlých variantoch */
+html[data-theme="light"] .btn:not(.subtle):not(.ghost) { color: #fff; }
 .btn:active { transform: scale(0.98); }
 .btn.block { display: flex; width: 100%; }
 .btn.ghost { background: var(--card); color: var(--ink); border: 1px solid var(--line); font-weight: 600; }
