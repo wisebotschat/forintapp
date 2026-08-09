@@ -1,5 +1,5 @@
 /* WallStreet — service worker: offline-first so stale-while-revalidate aktualizáciou */
-const VERSION = "ws-v5";
+const VERSION = "ws-v6";
 const ASSETS = [
   "./",
   "./index.html",
@@ -31,8 +31,12 @@ const ASSETS = [
 ];
 
 self.addEventListener("install", (e) => {
+  // cache: "reload" obchádza HTTP cache prehliadača, takže sa naozaj stiahnu čerstvé súbory
+  const fresh = ASSETS.map((u) => new Request(u, { cache: "reload" }));
   e.waitUntil(
-    caches.open(VERSION).then((c) => c.addAll(ASSETS)).then(() => self.skipWaiting())
+    caches.open(VERSION)
+      .then((c) => c.addAll(fresh).catch(() => c.addAll(ASSETS)))
+      .then(() => self.skipWaiting())
   );
 });
 

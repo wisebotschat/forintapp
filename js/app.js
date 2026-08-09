@@ -86,9 +86,29 @@ window.UI = (function () {
 
     route();
 
-    /* service worker — offline režim */
+    /* service worker — offline režim + automatická aktualizácia */
     if ("serviceWorker" in navigator) {
-      navigator.serviceWorker.register("sw.js").catch(function () { /* http://localhost bez https je ok */ });
+      var hadController = !!navigator.serviceWorker.controller;
+      var reloading = false;
+
+      // keď novú verziu prevezme nový service worker, stránku sama obnovíme
+      navigator.serviceWorker.addEventListener("controllerchange", function () {
+        if (!hadController || reloading) return; // pri prvej inštalácii netreba
+        reloading = true;
+        location.reload();
+      });
+
+      navigator.serviceWorker.register("sw.js").then(function (reg) {
+        // pri každom spustení sa aktívne spýtaj, či nie je novšia verzia
+        if (reg.update) reg.update().catch(function () {});
+        reg.addEventListener("updatefound", function () {
+          var nw = reg.installing;
+          if (!nw || !hadController) return;
+          nw.addEventListener("statechange", function () {
+            if (nw.state === "installed") UI.toast("⬇️ Sťahujem novú verziu…");
+          });
+        });
+      }).catch(function () { /* http://localhost bez https je ok */ });
     }
   });
 })();
