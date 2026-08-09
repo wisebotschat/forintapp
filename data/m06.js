@@ -92,7 +92,7 @@ APP_DATA.modules.push({
         { t: "region",
           sk: "Za 10-ročné peniaze platilo Slovensko v roku 2024 okolo 3,5 % — viac než Španielsko či Portugalsko a chvíľami aj viac než kedysi krízové Grécko. Trh si našu konsolidáciu stráži.",
           eu: "Nemecký Bund je „nula“, od ktorej sa meria spread všetkých ostatných. Eurosystém po rokoch QE stále drží obrovský kus trhu štátnych dlhopisov eurozóny.",
-          us: "Treasuries sú „bezrizikový“ štandard a úroková kotva sveta. Americký federálny dlh pritom v roku 2024 prekročil 35 biliónov $ a v roku 2025 mieril k 37 biliónom."
+          us: "Treasuries sú „bezrizikový“ štandard a úroková kotva sveta. Americký federálny dlh pritom v roku 2024 prekročil 35 biliónov $, v januári 2026 to bolo 38,4 bilióna a v auguste 2026 už takmer 40 biliónov — rastie tempom rádovo 8 miliárd dolárov denne."
         },
         { t: "deep", title: "Keď „bezrizikové“ stratí AAA", x: "S&P vzala USA najvyššiu známku už v auguste 2011, Fitch v roku 2023 a Moody's — posledná z trojice — v máji 2025. „Bezrizikový“ štandard sveta tak nemá AAA od nikoho. A nič sa nezrútilo: výnosy Treasuries ďalej určuje ponuka a dopyt, lebo svet nemá alternatívu s takou hĺbkou a [[likviditou|Likvidita]] — nemeckých Bundov je málo, čínskym papierom Západ neverí a zlato kupóny neplatí.\n\nPoučenie má dve strany. Malá krajina si zhoršenie ratingu odnesie okamžite drahšími pôžičkami — preto Slovensko na známky počúva. Supermocnosť s rezervnou menou si zatiaľ môže dovoliť sudcov ignorovať. Kľúčové slovo: zatiaľ." }
       ],

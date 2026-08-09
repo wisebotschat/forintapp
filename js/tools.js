@@ -377,7 +377,8 @@ window.Tools = (function () {
 
       <div class="card">
         <b>O appke</b>
-        <p class="small muted mt8">WallStreet — škola peňazí · verzia 1.0<br>
+        <p class="small muted mt8">WallStreet — škola peňazí · verzia 1.1<br>
+        Trhové údaje v obsahu (ceny, sadzby, dlhy) sú aktuálne k <b>augustu 2026</b> a slúžia ako ilustrácia rádu veľkosti — nie ako živý kurz. Historické fakty a mechanizmy platia bez ohľadu na dátum.<br><br>
         Celý obsah funguje offline. Jediné, čo potrebuje internet, je tlačidlo „Spýtaj sa AI“ — to otvorí tvoju Claude appku s kontextom témy.<br><br>
         Obsah má vzdelávací charakter, nie je to investičné ani daňové poradenstvo.<br>
         Postavil Claude. 🤖</p>
