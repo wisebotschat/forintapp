@@ -28,7 +28,7 @@ APP_DATA.modules.push({
         { t: "p", x: "A prečo veríme práve euru či doláru? Tri dôvody: **(1)** štát ich vyhlásil za [[zákonné platidlo|Zákonné platidlo]], takže nimi zaplatíš kdekoľvek, **(2)** štát v nich vyberá dane — dopyt po mene je garantovaný zákonom, **(3)** centrálna banka stráži, aby ich hodnota neklesala prirýchlo (tomu sa venuje celý modul Centrálne banky)." },
         { t: "region",
           sk: "Platíme eurom od 1. januára 2009, dovtedy slovenskou korunou. Euro nám „stráži“ [[ECB]] vo Frankfurte spolu s [[NBS]] v Bratislave.",
-          eu: "Euro používa 20 krajín eurozóny — najväčší menový experiment histórie: jedna mena a jedna menová politika pre 20 rôznych vlád a rozpočtov.",
+          eu: "Euro používa 21 krajín eurozóny (naposledy sa pridalo Bulharsko 1. 1. 2026) — najväčší menový experiment histórie: jedna mena a jedna menová politika pre 21 rôznych vlád a rozpočtov.",
           us: "Dolár je navyše **svetová rezervná mena** — tvorí zhruba 58 % rezerv centrálnych bánk sveta a platí sa ním väčšina svetového obchodu. To dáva USA obrovskú výhodu: celý svet chce ich menu."
         },
         { t: "note", x: "Keď sa dôvera v menu zlomí, peniaze prestanú fungovať zo dňa na deň — ľudia prejdú na barter, cudzie meny či zlato. Presne to sa deje pri [[hyperinflácii|Hyperinflácia]] (rozoberieme v module Inflácia)." },
@@ -84,9 +84,9 @@ APP_DATA.modules.push({
         { t: "note", x: "Ceny zlata, akcií či mien sa menia každý deň — čísla v tejto appke sú preto vždy označené obdobím, ku ktorému platia (tu leto 2026). Ber ich ako ilustráciu rádu veľkosti, nie ako aktuálny kurz. Aktuálnu cenu si vždy over v reálnom čase." },
         { t: "p", x: "Slovo **fiat** je z latinčiny — „nech sa stane“. Fiat mena má hodnotu, lebo to štát nariadil a ľudia tomu veria. Nič viac za ňou nie je. Znie to desivo, ale má to obrovskú výhodu: množstvo peňazí sa dá riadiť podľa potrieb ekonomiky — v kríze pridať, pri prehrievaní ubrať." },
         { t: "region",
-          sk: "Slovenská koruna zanikla 1. 1. 2009, keď sme prijali euro (konverzný kurz 30,1260 Sk za euro). Odvtedy o našej menovej politike rozhoduje ECB, ktorej súčasťou je aj NBS.",
-          eu: "Euro vzniklo v roku 1999 (bezhotovostne), bankovky a mince prišli v roku 2002. Je to fiat mena spravovaná ECB pre celú eurozónu.",
-          us: "Dolár je od roku 1971 čistý fiat — a zároveň svetová rezervná mena, takže jeho „tlačenie“ pocíti celý svet."
+          sk: "Slovenská koruna vznikla 8. februára 1993 po rozdelení Česko-Slovenska a zanikla 31. decembra 2008 — od 1. januára 2009 platíme eurom (konverzný kurz 30,1260 Sk za euro). Odvtedy o našej menovej politike rozhoduje ECB, ktorej súčasťou je aj NBS.",
+          eu: "Euro vzniklo 1. januára 1999 (najprv bezhotovostne), bankovky a mince prišli 1. januára 2002 — a platí dodnes. Je to fiat mena spravovaná ECB pre celú eurozónu.",
+          us: "Dolár zaviedol zákon Coinage Act z 2. apríla 1792 a v obehu je nepretržite dodnes — patrí k najstarším stále používaným menám sveta. Krytie zlatom stratil v roku 1971, odvtedy je čistý fiat. Zároveň je svetovou rezervnou menou, takže jeho „tlačenie“ pocíti celý svet."
         },
         { t: "note", x: "Fiat mena nie je automaticky zlá — umožňuje hasiť krízy, čo zlatý štandard nevedel. Vyžaduje však disciplínu centrálnych bánk. Kde disciplína zlyhala, prišla vysoká inflácia — príklady uvidíš v module Inflácia." },
         { t: "deep", title: "Prečo sa k zlatu nevraciame", x: "Zlatý štandard znie lákavo — mena, ktorú vláda nemôže riediť. Má však vážne mínusy: **(1)** množstvo peňazí určuje ťažba zlata, nie potreby ekonomiky; **(2)** v kríze centrálna banka nemôže pomôcť — počas Veľkej hospodárskej krízy v 30. rokoch sa krajiny, ktoré sa zlata držali dlhšie, zotavovali pomalšie a bolestivejšie; **(3)** hrozí deflácia, ktorá je pre ekonomiku zákernejšia než mierna inflácia.\n\nPreto dnes zlatý štandard nepoužíva ani jedna krajina sveta. Zlato však nezmizlo: centrálne banky ho ďalej hromadia ako poistku (v posledných rokoch nakupujú najmä Čína, Poľsko či Turecko) a investori ho držia ako ochranu pred infláciou a krízami." }
