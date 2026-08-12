@@ -187,8 +187,8 @@ APP_DATA.modules.push({
         { t: "list", items: [
           "**M0 (menová báza)** — hotovosť v obehu + rezervy bánk v centrálnej banke. Jediné peniaze, ktoré tvorí priamo centrálna banka.",
           "**M1** — hotovosť + peniaze na bežných účtoch. Všetko, čím vieš zaplatiť okamžite.",
-          "**M2** — M1 + sporiace účty a kratšie termínované vklady.",
-          "**M3** — M2 + dlhšie vklady a nástroje peňažného trhu. Najširšia miera, ktorú sleduje ECB."
+          "**M2** — M1 + termínované vklady so splatnosťou do 2 rokov a sporiace vklady s výpovednou lehotou do 3 mesiacov.",
+          "**M3** — M2 + obchodovateľné „skoro-peniaze“: repo obchody, podielové listy fondov peňažného trhu a dlhové cenné papiere so splatnosťou do 2 rokov. Najširšia miera, ktorú sleduje ECB. (Presne podľa oficiálnej definície ECB — a zaujímavosť: vklady viazané nad 2 roky nie sú v žiadnom agregáte, ECB ich už berie ako investíciu, nie ako peniaze.)"
         ]},
         { t: "ex", title: "💡 Rádové čísla (jar 2026)", x: "**Eurozóna:** hotovosť v obehu ~1,6 bilióna €, M1 zhruba 10,5 bilióna € a M3 okolo 17 biliónov € (rástla tempom ~3 % ročne).\n\nVidíš ten pomer? Hotovosť je necelá desatina — peniaze sú dnes predovšetkým vklady.\n\n**USA:** M1 približne 19,4 bilióna $ a M2 na rekordných ~22,5 bilióna $." },
         { t: "h", x: "Ako to meria Amerika" },
@@ -223,7 +223,7 @@ APP_DATA.modules.push({
           a: "ECB publikuje agregáty eurozóny každý mesiac, americké M2 nájdeš v databáze FRED. Nemusíš ich sledovať — ale keď v správach začuješ „menová zásoba klesá najrýchlejšie za dekádu“, budeš presne vedieť, o čom hovoria." }
       ],
       cards: [
-        { f: "M1 vs. M3", b: "M1 = hotovosť + bežné účty (na okamžité platby). M3 = M1 + sporiace a termínované vklady + nástroje peňažného trhu." },
+        { f: "M1 vs. M3", b: "M1 = hotovosť + bežné účty (na okamžité platby). M3 = M2 + repo obchody, fondy peňažného trhu a dlhové cenné papiere do 2 rokov (definícia ECB)." },
         { f: "Rovnica výmeny", b: "M × V = P × Q — peniaze × rýchlosť obehu = cenová hladina × produkcia." },
         { f: "Prečo covidové peniaze priniesli infláciu a QE 2008 nie?", b: "Covidové tiekli priamo do spotreby pri obmedzenej ponuke; QE zostalo vo finančnom systéme a zdvihlo ceny aktív." }
       ]
