@@ -124,11 +124,11 @@ APP_DATA.modules.push({
       id: "m08-t03",
       title: "Indexy: teplomer trhu",
       minutes: 6,
-      sum: "Index je kôš akcií, ktorý meria výkon trhu. S&P 500 váži firmy podľa trhovej hodnoty, takže desať najväčších tvorí zhruba tretinu indexu. Indexy sú zároveň benchmark aj základ pasívneho investovania.",
+      sum: "Index je kôš akcií, ktorý meria výkon trhu. S&P 500 váži firmy podľa trhovej hodnoty, takže desať najväčších tvorí rekordných zhruba 40 % indexu (koniec 2025). Indexy sú zároveň benchmark aj základ pasívneho investovania.",
       blocks: [
         { t: "p", x: "„Trh dnes rástol o 1 %.“ Aký trh? Nikto nemeria všetkých pár desiatok tisíc firiem sveta — meria sa vzorka. A tou vzorkou je [[akciový index|Akciový index]]: kôš akcií, ktorý zastupuje celok." },
         { t: "h", x: "S&P 500: hlavný teplomer sveta" },
-        { t: "p", x: "[[S&P 500]] obsahuje 500 najväčších amerických firiem a je vážený **trhovou kapitalizáciou** — čím hodnotnejšia firma, tým väčší podiel v indexe. To má dôležitý dôsledok: desať najväčších firiem tvorí zhruba **tretinu celého indexu**. Keď rastú technologickí giganti (skupina prezývaná Magnificent 7), rastie index, aj keby zvyšných 490 firiem stagnovalo." },
+        { t: "p", x: "[[S&P 500]] obsahuje 500 najväčších amerických firiem a je vážený **trhovou kapitalizáciou** — čím hodnotnejšia firma, tým väčší podiel v indexe. To má dôležitý dôsledok: desať najväčších firiem tvorí **vyše tretiny celého indexu** — koncom roka 2025 rekordných ~40 %, najviac v histórii. Keď rastú technologickí giganti (skupina prezývaná Magnificent 7), rastie index, aj keby zvyšných 490 firiem stagnovalo." },
         { t: "ex", title: "💡 Reálny príklad: keď index ťahá hŕstka firiem", x: "V rokoch 2023 – 24 stál veľký kus rastu S&P 500 na niekoľkých technologických firmách naviazaných na umelú inteligenciu. Index vyzeral skvele, ale medián firmy v ňom sa hýbal oveľa menej.\n\nPre investora to znamená jednu vec: „diverzifikované“ portfólio kopírujúce S&P 500 je v skutočnosti do veľkej miery stávka na hŕstku amerických technologických gigantov. Nie je to chyba — je to fakt, ktorý treba poznať." },
         { t: "h", x: "Ďalšie indexy, ktoré uvidíš v správach" },
         { t: "list", items: [
@@ -136,7 +136,7 @@ APP_DATA.modules.push({
           "**Dow Jones (30 firiem)** — najstarší index, vážený **cenou akcie**, nie hodnotou firmy. Je to historická kuriozita: firma s drahšou akciou má väčší vplyv, aj keď je menšia. Sleduje sa zo zvyku.",
           "**DAX 40** — Nemecko, teda výkladná skriňa európskeho priemyslu (a nepriamo aj barometer pre slovenské automobilky).",
           "**Euro Stoxx 50** — 50 najväčších firiem eurozóny.",
-          "**MSCI World** — zhruba 1 400 – 1 600 firiem z vyspelých krajín sveta. Najbežnejší „jeden index pre celý svet“ (aj tak je v ňom USA väčšinovo)."
+          "**MSCI World** — zhruba 1 300 firiem z 23 vyspelých krajín sveta (júl 2026: 1 282). Najbežnejší „jeden index pre celý svet“ (aj tak je v ňom USA väčšinovo)."
         ]},
         { t: "region",
           sk: "Slovenský index SAX existuje, ale bratislavská burza je prakticky nelikvidná — obchoduje sa na nej minimum. Slovenský investor sa preto prakticky vždy pozerá na zahraničné indexy.",
@@ -150,7 +150,7 @@ APP_DATA.modules.push({
         { q: "Ako sú vážené firmy v indexe S&P 500?",
           a: ["Podľa trhovej kapitalizácie — hodnotnejšia firma má väčší podiel", "Rovnakým dielom, každá firma 0,2 %", "Podľa ceny jednej akcie"],
           c: 0,
-          why: "Preto desať najväčších firiem tvorí zhruba tretinu indexu. (Podľa ceny akcie je vážený len historický Dow Jones.)" },
+          why: "Preto desať najväčších firiem tvorí vyše tretiny indexu — koncom 2025 rekordných ~40 %. (Podľa ceny akcie je vážený len historický Dow Jones.)" },
         { q: "Čo je MSCI World?",
           a: ["Index všetkých firiem sveta vrátane rozvíjajúcich sa trhov", "Index zhruba 1 400 – 1 600 firiem z vyspelých krajín", "Index 100 najväčších technologických firiem"],
           c: 1,
@@ -171,7 +171,7 @@ APP_DATA.modules.push({
           a: "Pretože americké firmy tvoria zhruba dve tretiny svetovej trhovej kapitalizácie. Nie je to zaujatosť indexu, ale odraz reality trhov. Kto chce menšie zastúpenie USA, musí siahnuť po indexoch s inými pravidlami váženia alebo po regionálnych fondoch." }
       ],
       cards: [
-        { f: "S&P 500", b: "500 najväčších firiem USA vážených trhovou hodnotou — top 10 tvorí zhruba tretinu indexu." },
+        { f: "S&P 500", b: "500 najväčších firiem USA vážených trhovou hodnotou — top 10 tvorí vyše tretiny indexu (koniec 2025: rekordných ~40 %)." },
         { f: "Prečo index dlhodobo neklesá do nuly?", b: "Automaticky sa prevažuje: upadajúce firmy z neho vypadnú a nahradia ich rastúce." },
         { f: "Benchmark", b: "Index, podľa ktorého sa meria výkon fondu či investora. 8 % je zlý rok, ak index urobil 11 %." }
       ]

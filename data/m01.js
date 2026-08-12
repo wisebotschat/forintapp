@@ -29,7 +29,7 @@ APP_DATA.modules.push({
         { t: "region",
           sk: "Platíme eurom od 1. januára 2009, dovtedy slovenskou korunou. Euro nám „stráži“ [[ECB]] vo Frankfurte spolu s [[NBS]] v Bratislave.",
           eu: "Euro používa 21 krajín eurozóny (naposledy sa pridalo Bulharsko 1. 1. 2026) — najväčší menový experiment histórie: jedna mena a jedna menová politika pre 21 rôznych vlád a rozpočtov.",
-          us: "Dolár je navyše **svetová rezervná mena** — tvorí zhruba 58 % rezerv centrálnych bánk sveta a platí sa ním väčšina svetového obchodu. To dáva USA obrovskú výhodu: celý svet chce ich menu."
+          us: "Dolár je navyše **svetová rezervná mena** — tvorí zhruba 57 % rezerv centrálnych bánk sveta (IMF, začiatok 2026) a platí sa ním väčšina svetového obchodu. To dáva USA obrovskú výhodu: celý svet chce ich menu."
         },
         { t: "note", x: "Keď sa dôvera v menu zlomí, peniaze prestanú fungovať zo dňa na deň — ľudia prejdú na barter, cudzie meny či zlato. Presne to sa deje pri [[hyperinflácii|Hyperinflácia]] (rozoberieme v module Inflácia)." },
         { t: "deep", title: "Najslabšia z troch úloh", x: "Moderné peniaze plnia prvé dve úlohy skvele, ale tretiu — uchovávateľ hodnoty — len priemerne. Už pri [[inflácii|Inflácia]] 2 % ročne stratí hotovosť za 35 rokov polovicu kúpnej sily.\n\nPreto skúsení ľudia držia v peniazoch len malú časť majetku a zvyšok v aktívach, ktoré infláciu dlhodobo prežijú: akcie, nehnuteľnosti, podiely vo firmách. Peniaze ber ako **krv obehu**, nie ako **trezor**. Táto myšlienka sa ti vráti v moduloch o investovaní." }
