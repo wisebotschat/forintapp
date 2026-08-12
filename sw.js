@@ -1,5 +1,5 @@
 /* WallStreet — service worker: offline-first so stale-while-revalidate aktualizáciou */
-const VERSION = "ws-v6";
+const VERSION = "ws-v7";
 const ASSETS = [
   "./",
   "./index.html",
