@@ -2,7 +2,7 @@
    Použitie: node tools/insert_topics.js <plan.json> [--apply]
    plan.json = {
      newModule: { needed, id, title, icon, desc } | null,
-     topics:    [ { id, targetModule, afterTopicId, jsObject } ],   // poradie = poradie vkladania
+     topics:    [ { id, targetModule, afterTopicId, jsObject | topic } ],   // poradie = poradie vkladania; topic = objekt témy
      newTerms:  [ { t, d } ],
      finalTest: [ { q, a, c, why, ref } ]
    }
@@ -31,7 +31,41 @@ const read = (rel) => {
   return files[rel];
 };
 
+/* téma ako objekt → JS v rovnakom formáte ako ostatné moduly */
+const q = (s) => JSON.stringify(String(s));
+function blockJs(b) {
+  if (b.t === "list") return `        { t: "list", items: [\n${b.items.map((i) => "          " + q(i)).join(",\n")}\n        ] }`;
+  if (b.t === "region") {
+    const r = ["sk", "eu", "us"].filter((k) => b[k]).map((k) => `          ${k}: ${q(b[k])}`);
+    return `        { t: "region",\n${r.join(",\n")}\n        }`;
+  }
+  return `        { t: ${q(b.t)}${b.title ? ", title: " + q(b.title) : ""}, x: ${q(b.x)} }`;
+}
+function topicJs(t) {
+  const words = (t.blocks || []).map((b) => [b.x, b.title, b.sk, b.eu, b.us, ...(b.items || [])].join(" ")).join(" ").split(/\s+/).filter(Boolean).length;
+  const minutes = t.minutes || Math.max(4, Math.round(words / 180));
+  return `{
+      id: ${q(t.id)},
+      title: ${q(t.title)},
+      minutes: ${minutes},
+      sum: ${q(t.sum)},
+      blocks: [
+${t.blocks.map(blockJs).join(",\n")}
+      ],
+      quiz: [
+${t.quiz.map((x) => `        { q: ${q(x.q)},\n          a: [${x.a.map(q).join(", ")}],\n          c: ${x.c},\n          why: ${q(x.why)} }`).join(",\n")}
+      ],
+      faq: [
+${t.faq.map((x) => `        { q: ${q(x.q)},\n          a: ${q(x.a)} }`).join(",\n")}
+      ],
+      cards: [
+${t.cards.map((x) => `        { f: ${q(x.f)}, b: ${q(x.b)} }`).join(",\n")}
+      ]
+    }`;
+}
+
 function parseTopic(t) {
+  if (!t.jsObject && t.topic) t.jsObject = topicJs(t.topic);
   let obj;
   try { obj = vm.runInNewContext("(" + t.jsObject + ")", {}, { timeout: 1000 }); }
   catch (e) { problems.push(`${t.id}: objekt témy sa nedá parsovať — ${e.message}`); return null; }
