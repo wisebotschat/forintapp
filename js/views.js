@@ -92,7 +92,7 @@ window.Views = (function () {
   function course() {
     let html = `
       <div class="appbar"><div class="bartitle"><h1>Kurz</h1></div></div>
-      <p class="muted small" style="margin-bottom:14px">10 modulov · ${WS.totalCount()} tém · odporúčam ísť poporiadku, ale preskakovať sa nezakazuje.</p>`;
+      <p class="muted small" style="margin-bottom:14px">${WS.modules().length} ${R.plural(WS.modules().length, "modul", "moduly", "modulov")} · ${WS.totalCount()} tém · odporúčam ísť poporiadku, ale preskakovať sa nezakazuje.</p>`;
     WS.modules().forEach((m) => {
       const md_ = WS.moduleDone(m);
       const full = WS.moduleComplete(m);
@@ -121,7 +121,7 @@ window.Views = (function () {
     const md_ = WS.moduleDone(m);
     let html = `
       <div class="appbar">
-        <button class="back" onclick="location.hash='#/course'">←</button>
+        <button class="back" onclick="location.hash='#/course'" aria-label="Späť na kurz">←</button>
         <div class="bartitle">
           <div class="crumb">Modul ${m.order}</div>
           <h1>${m.icon} ${R.esc(m.title)}</h1>
@@ -170,7 +170,7 @@ window.Views = (function () {
 
     let html = `
       <div class="appbar">
-        <button class="back" onclick="location.hash='#/module/${m.id}'">←</button>
+        <button class="back" onclick="location.hash='#/module/${m.id}'" aria-label="Späť na modul">←</button>
         <div class="bartitle">
           <div class="crumb">${m.icon} ${R.esc(m.title)}</div>
           <h1>${R.esc(t.title)}</h1>
@@ -214,10 +214,10 @@ window.Views = (function () {
       <div class="aibox">
         <h3>🤖 Nerozumiem — spýtam sa AI</h3>
         <p class="small muted" style="margin-bottom:10px">Napíš otázku k tejto téme. Otvorí sa tvoja Claude appka s celým kontextom témy — odpovie presne na to, čo ti nesadlo. (Potrebuje internet; offline ti pomôžu otázky vyššie.)</p>
-        <textarea class="in" id="aiq" placeholder="Napr.: Prečo vlastne...?"></textarea>
+        <textarea class="in" id="aiq" placeholder="Napr.: Prečo vlastne...?" aria-label="Tvoja otázka pre AI"></textarea>
         <div class="rowline mt8" style="gap:8px">
           <button class="btn grow" onclick="Views.askAI('${t.id}')">Otvoriť v Claude</button>
-          <button class="btn ghost" onclick="Views.copyAI('${t.id}')" title="Skopírovať otázku s kontextom">📋</button>
+          <button class="btn ghost" onclick="Views.copyAI('${t.id}')" title="Skopírovať otázku s kontextom" aria-label="Skopírovať otázku s kontextom">📋</button>
         </div>
       </div>`;
 
@@ -225,7 +225,7 @@ window.Views = (function () {
     html += `
       <hr class="divider">
       <h2 style="margin-bottom:6px">✍️ Moje poznámky</h2>
-      <textarea class="in" id="notebox" placeholder="Sem si píš vlastné poznámky k téme — uložia sa samy.">${R.esc(WS.note(id))}</textarea>
+      <textarea class="in" id="notebox" placeholder="Sem si píš vlastné poznámky k téme — uložia sa samy." aria-label="Moje poznámky k téme">${R.esc(WS.note(id))}</textarea>
       <div class="small muted mt8" id="notesaved" style="visibility:hidden">Uložené ✓</div>`;
 
     /* hotovo + navigácia */
@@ -304,13 +304,12 @@ window.Views = (function () {
 
   function toggleDone(id) {
     const now = !WS.isDone(id);
+    // poradie hlásení: téma → nové odznaky → modul (fronta hlásení ich ukáže postupne)
+    if (now) UI.toast("✓ Téma hotová. Len tak ďalej!");
     WS.setDone(id, now);
     if (now) {
-      UI.toast("✓ Téma hotová. Len tak ďalej!");
       const f = WS.findTopic(id);
-      if (f && WS.moduleComplete(f.m)) {
-        setTimeout(() => UI.toast("🏁 Modul „" + f.m.title + "“ kompletný!"), 1400);
-      }
+      if (f && WS.moduleComplete(f.m)) UI.toast("🏁 Modul „" + f.m.title + "“ kompletný!");
     }
     topic(id);
     window.scrollTo(0, document.body.scrollHeight);
@@ -321,16 +320,16 @@ window.Views = (function () {
     const earned = WS.earnedBadges();
     let html = `
       <div class="appbar">
-        <button class="back" onclick="history.back()">←</button>
+        <button class="back" onclick="UI.back('#/home')" aria-label="Späť">←</button>
         <div class="bartitle"><h1>🏅 Odznaky</h1></div>
       </div>
       <div class="badgegrid">`;
     WS.BADGES.forEach((b) => {
       const got = earned[b.id];
       html += `<div class="badge ${got ? "" : "locked"}">
-        <span class="bico">${b.ico}</span>
+        <span class="bico" aria-hidden="true">${b.ico}</span>
         <div class="bname">${b.name}</div>
-        ${got ? `<div class="bdate">${R.fmtDate(got)}</div>` : ""}
+        <div class="bdate">${got ? R.fmtDate(got) : "🔒 zatiaľ nie"}</div>
       </div>`;
     });
     html += `</div>`;

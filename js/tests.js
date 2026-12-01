@@ -3,6 +3,7 @@ window.Tests = (function () {
   const V = () => document.getElementById("view");
   const LET = ["A", "B", "C"];
   let st = null;
+  let lastHtml = null; // posledný výsledok — vráti sa naň aj tlačidlo Späť z „Doštudovať“
 
   function shuffle(arr) {
     const a = arr.slice();
@@ -32,7 +33,7 @@ window.Tests = (function () {
         </div>
         ${fin.best !== null ? `<div class="small mt8">Najlepší výsledok: <b>${fin.best} %</b> · pokusov: ${fin.attempts} ${fin.passedAt ? "· 🎓 diplom získaný" : ""}</div>` : ""}
         <div class="rowline mt8" style="gap:8px">
-          <button class="btn grow" onclick="Tests.start('final')" ${finalReady ? "" : "disabled"}>Spustiť test</button>
+          <button class="btn grow" onclick="location.hash='#/test/final'" ${finalReady ? "" : "disabled"}>Spustiť test</button>
           ${fin.passedAt ? `<a class="btn ghost" href="#/diploma">🎓 Diplom</a>` : ""}
         </div>
         ${WS.doneCount() < WS.totalCount() ? `<div class="small muted mt8">Tip: najlepšie ti sadne po prejdení všetkých tém — ale skúsiť ho môžeš kedykoľvek.</div>` : ""}
@@ -46,7 +47,7 @@ window.Tests = (function () {
             <div class="small muted">10 náhodných otázok z tém, ktoré už máš hotové. Ideálny raz za týždeň.</div>
           </div>
         </div>
-        <button class="btn subtle block mt8" onclick="Tests.start('review')" ${doneAny ? "" : "disabled"}>${doneAny ? "Spustiť opakovanie" : "Najprv dokonči aspoň jednu tému"}</button>
+        <button class="btn subtle block mt8" onclick="location.hash='#/test/review'" ${doneAny ? "" : "disabled"}>${doneAny ? "Spustiť opakovanie" : "Najprv dokonči aspoň jednu tému"}</button>
       </div>
 
       <h2 class="mt24" style="margin-bottom:10px">Testy z modulov</h2>
@@ -55,7 +56,7 @@ window.Tests = (function () {
     WS.modules().forEach((m) => {
       const best = WS.modTestBest(m.id);
       html += `
-        <div class="topicrow" onclick="Tests.start('module','${m.id}')">
+        <div class="topicrow" onclick="location.hash='#/test/module/${m.id}'">
           <div class="micon" style="width:38px;height:38px;font-size:1.1rem">${m.icon}</div>
           <div class="grow">
             <div class="ttitle">Modul ${m.order}: ${R.esc(m.title)}</div>
@@ -75,7 +76,15 @@ window.Tests = (function () {
     return pool;
   }
 
-  function start(mode, mid) {
+  /* adresa testu: rozbehnutý test sa len znovu zobrazí, inak sa začne nový */
+  function open(hash, mode, mid) {
+    if (st && st.route === hash) question();
+    else start(mode, mid, hash);
+  }
+  function active() { return st ? st.route : null; }
+  function abandon() { st = null; document.body.classList.remove("in-test"); }
+
+  function start(mode, mid, route) {
     let qs = [];
     let title = "";
     if (mode === "module") {
@@ -91,10 +100,10 @@ window.Tests = (function () {
       qs = shuffle((APP_DATA.finalTest || []).slice());
       title = "Záverečný test";
     }
-    if (!qs.length) { UI.toast("Nie sú k dispozícii žiadne otázky."); return; }
+    if (!qs.length) { UI.toast("Nie sú k dispozícii žiadne otázky."); location.replace("#/tests"); return; }
 
     st = {
-      mode, mid, title, qs, i: 0,
+      mode, mid, title, qs, i: 0, route: route || location.hash,
       picked: new Array(qs.length).fill(null),
       perms: qs.map((q) => shuffle(q.a.map((_, i) => i)))
     };
@@ -106,10 +115,11 @@ window.Tests = (function () {
     const q = st.qs[st.i];
     const perm = st.perms[st.i];
     const picked = st.picked[st.i];
+    document.body.classList.add("in-test"); // počas testu bez spodnej navigácie
 
     let html = `
       <div class="appbar">
-        <button class="back" onclick="Tests.quit()">✕</button>
+        <button class="back" onclick="Tests.quit()" aria-label="Ukončiť test">✕</button>
         <div class="bartitle">
           <div class="crumb">${R.esc(st.title)}</div>
           <div class="testbar" style="margin:6px 0 0">
@@ -145,8 +155,8 @@ window.Tests = (function () {
   }
 
   function quit() {
-    if (confirm("Ukončiť test? Rozpracované odpovede sa stratia.")) {
-      st = null; location.hash = "#/tests"; hub();
+    if (!st || confirm("Ukončiť test? Rozpracované odpovede sa stratia.")) {
+      abandon(); location.hash = "#/tests";
     }
   }
 
@@ -177,7 +187,7 @@ window.Tests = (function () {
 
     let html = `
       <div class="appbar">
-        <button class="back" onclick="location.hash='#/tests'">←</button>
+        <button class="back" onclick="location.hash='#/tests'" aria-label="Späť na testy">←</button>
         <div class="bartitle"><h1>Výsledok</h1></div>
       </div>
       <div class="card score-hero">
@@ -186,7 +196,7 @@ window.Tests = (function () {
         <div class="muted">${score} z ${st.qs.length} otázok správne</div>
         <p class="mt8">${passedNote}</p>
         ${st.mode === "final" && pct >= 90 ? `<a class="btn mt8" href="#/diploma">🎓 Zobraziť diplom</a>` : ""}
-        <button class="btn ${st.mode === "final" && pct >= 90 ? "subtle" : ""} mt8" onclick="Tests.start('${st.mode}'${st.mid ? ",'" + st.mid + "'" : ""})">↻ Skúsiť znova</button>
+        <button class="btn ${st.mode === "final" && pct >= 90 ? "subtle" : ""} mt8" onclick="location.hash='${st.route}'">↻ Skúsiť znova</button>
       </div>`;
 
     const wrong = st.qs.map((q, i) => ({ q, i })).filter((x) => st.picked[x.i] !== x.q.c);
@@ -209,7 +219,14 @@ window.Tests = (function () {
 
     V().innerHTML = html;
     window.scrollTo(0, 0);
-    st = null;
+    lastHtml = html;
+    abandon();
+    history.replaceState(null, "", "#/test/result"); // Späť z témy sa vráti sem, nie do nového testu
+  }
+
+  function showLast() {
+    if (lastHtml) V().innerHTML = lastHtml;
+    else location.replace("#/tests");
   }
 
   /* =============== DIPLOM =============== */
@@ -220,7 +237,7 @@ window.Tests = (function () {
 
     let html = `
       <div class="appbar">
-        <button class="back" onclick="location.hash='#/tests'">←</button>
+        <button class="back" onclick="UI.back('#/tests')" aria-label="Späť">←</button>
         <div class="bartitle"><h1>Diplom</h1></div>
       </div>`;
 
@@ -228,7 +245,7 @@ window.Tests = (function () {
       html += `
       <div class="card">
         <b>Na koho meno má byť diplom?</b>
-        <input class="in mt8" id="dipname" placeholder="Tvoje meno">
+        <input class="in mt8" id="dipname" placeholder="Tvoje meno" aria-label="Meno na diplom" autocomplete="name">
         <button class="btn block mt8" onclick="Tests.saveName()">Vystaviť diplom</button>
       </div>`;
       V().innerHTML = html;
@@ -256,5 +273,5 @@ window.Tests = (function () {
     diploma();
   }
 
-  return { hub, start, pick, next, quit, diploma, saveName };
+  return { hub, open, active, abandon, start, pick, next, quit, showLast, diploma, saveName };
 })();

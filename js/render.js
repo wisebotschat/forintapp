@@ -76,9 +76,14 @@ window.R = (function () {
     if (t && t.dataset.term) showTerm(t.dataset.term);
   });
 
+  /* nezalomiteľné medzery: „15 580 €“ sa nikdy nerozdelí na dva riadky */
   function fmtEur(n) {
     const r = Math.round(n);
-    return r.toString().replace(/\B(?=(\d{3})+(?!\d))/g, " ") + " €";
+    return r.toString().replace(/\B(?=(\d{3})+(?!\d))/g, "\u00a0") + "\u00a0€";
+  }
+  /* slovenské skloňovanie podľa počtu: plural(2, "kartička", "kartičky", "kartičiek") */
+  function plural(n, one, few, many) {
+    return n === 1 ? one : n >= 2 && n <= 4 ? few : many;
   }
   function fmtDate(iso) {
     if (!iso) return "";
@@ -86,5 +91,5 @@ window.R = (function () {
     return p.length === 3 ? (parseInt(p[2], 10) + ". " + parseInt(p[1], 10) + ". " + p[0]) : iso;
   }
 
-  return { esc, md, paras, block, blocks, glossaryEntry, showTerm, fmtEur, fmtDate };
+  return { esc, md, paras, block, blocks, glossaryEntry, showTerm, fmtEur, fmtDate, plural };
 })();

@@ -185,7 +185,11 @@ window.WS = (function () {
     });
     if (fresh.length) {
       set("badges", earned);
-      fresh.forEach((b) => { if (window.UI) UI.toast(b.ico + " Nový odznak: " + b.name); });
+      if (window.UI) {
+        UI.toast(fresh.length === 1
+          ? fresh[0].ico + " Nový odznak: " + fresh[0].name
+          : "🏅 Nové odznaky: " + fresh.map((b) => b.ico + " " + b.name).join(", "));
+      }
     }
     return fresh;
   }
